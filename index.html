@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pomodoro Focus Timer</title>
+<meta name="description" content="A free Pomodoro timer you can install: 25-minute focus sessions with short and long breaks, a task list, a soft chime, notifications and a 7-day focus chart. Works offline.">
+<meta name="theme-color" content="#0B1F33"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Pomodoro</h1><p id="sub">Focus for 25 minutes, then rest</p></header>
+<main>
+<section class="card">
+  <div class="phases"><button type="button" data-p="focus" aria-pressed="true">Focus</button><button type="button" data-p="short" aria-pressed="false">Short break</button><button type="button" data-p="long" aria-pressed="false">Long break</button></div>
+  <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
+  <p id="now" style="text-align:center" class="note"></p>
+  <div class="ctrl"><button class="primary" id="go" type="button">Start</button><button id="skip" type="button">Skip</button><button id="reset" type="button">Reset</button></div>
+  <p id="msg" style="text-align:center" aria-live="polite"></p>
+</section>
+<section class="card"><h2>Tasks</h2>
+  <form id="addf" class="row"><input id="newTask" placeholder="What will you work on?" aria-label="New task" style="flex:1"><button type="submit">Add</button></form>
+  <ul id="tasks"></ul>
+</section>
+<section class="card"><h2>Last 7 days</h2><div class="chart" id="chart"></div><p class="note" id="total"></p></section>
+<section class="card"><h2>Settings</h2>
+  <div class="row"><label class="field">Focus (min)<input id="cFocus" type="number" min="1" max="120" value="25"></label><label class="field">Short break<input id="cShort" type="number" min="1" max="60" value="5"></label><label class="field">Long break<input id="cLong" type="number" min="1" max="60" value="15"></label><label class="field">Long break every<input id="cEvery" type="number" min="2" max="10" value="4"></label></div>
+  <div class="row"><label class="field"><span><input id="sound" type="checkbox" checked> Chime at the end</span></label><label class="field"><span><input id="auto" type="checkbox"> Start the next timer automatically</span></label><button type="button" id="notify">Turn on notifications</button></div>
+  <p class="note">Tip: install this page as an app from your browser menu ("Add to Home screen" or "Install app") to use it offline.</p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/pomodoro-pwa">Source on GitHub</a> · MIT · Everything stays on this device.</footer>
+<script src="timer.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+{ "name": "pomodoro-pwa", "version": "1.0.0", "private": true, "description": "Installable offline Pomodoro timer with tasks and stats", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
