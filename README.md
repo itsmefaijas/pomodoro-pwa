@@ -13,6 +13,14 @@ A simple, installable Pomodoro timer. Focus for 25 minutes, take a 5-minute brea
 - Soft chime and optional notifications when a timer ends
 - Optional auto-start for the next timer
 - 7-day focus chart and weekly total
+- Presets: classic 25/5, quick 15/3, study 45/15, deep work 50/10 and 52/17
+- Progress ring, +1 / −1 minute buttons and keyboard keys (Space, S, R, +, −, F for a distraction-free view)
+- Daily goal with a progress bar and a streak of days you met it
+- Estimate 🍅 per task, see how many sessions are left and when you would finish
+- A short note after each session, and a list of today's sessions
+- Background white noise, brown noise or soft rain made in the browser, with volume; optional ticking in the last minute
+- 30-day focus per task, your best hour, and a 12-week heatmap
+- Download sessions as CSV, and back up or restore all data as a file
 - Installable app (PWA) with an offline service worker; all data stays on your device
 
 ## Run locally

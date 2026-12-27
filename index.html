@@ -16,19 +16,27 @@
 <main>
 <section class="card">
   <div class="phases"><button type="button" data-p="focus" aria-pressed="true">Focus</button><button type="button" data-p="short" aria-pressed="false">Short break</button><button type="button" data-p="long" aria-pressed="false">Long break</button></div>
-  <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
+  <div class="ringwrap"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="track"/><circle cx="60" cy="60" r="54" class="bar" id="ring"/></svg><div class="clock" id="clock" role="timer" aria-live="off">25:00</div></div>
   <p id="now" style="text-align:center" class="note"></p>
-  <div class="ctrl"><button class="primary" id="go" type="button">Start</button><button id="skip" type="button">Skip</button><button id="reset" type="button">Reset</button></div>
+  <div class="ctrl"><button class="primary" id="go" type="button">Start</button><button id="skip" type="button">Skip</button><button id="reset" type="button">Reset</button><button id="minus" type="button" aria-label="One minute less">−1 min</button><button id="plus" type="button" aria-label="One minute more">+1 min</button></div>
+  <div class="goalbar"><div><i id="goalFill"></i></div><p id="goalTxt" class="note"></p></div>
   <p id="msg" style="text-align:center" aria-live="polite"></p>
+  <form id="noteF" class="row" hidden><input id="noteIn" placeholder="What did you get done in that session? (optional)" aria-label="Session note" style="flex:1"><button type="submit">Save note</button></form>
+  <p class="note keys">Keys: Space start or pause · S skip · R reset · + and − change a minute · F focus view</p>
 </section>
 <section class="card"><h2>Tasks</h2>
-  <form id="addf" class="row"><input id="newTask" placeholder="What will you work on?" aria-label="New task" style="flex:1"><button type="submit">Add</button></form>
-  <ul id="tasks"></ul>
+  <form id="addf" class="row"><input id="newTask" placeholder="What will you work on?" aria-label="New task" style="flex:1"><input id="newEst" type="number" min="0" max="20" placeholder="🍅 est." aria-label="Sessions you think it needs" style="width:6.5rem"><button type="submit">Add</button></form>
+  <ul id="tasks"></ul><p id="plan" class="note"></p><button type="button" id="clearDone">Clear finished tasks</button>
 </section>
-<section class="card"><h2>Last 7 days</h2><div class="chart" id="chart"></div><p class="note" id="total"></p></section>
+<section class="card"><h2>Last 7 days</h2><div class="chart" id="chart"></div><p class="note" id="total"></p>
+  <h3>Today's sessions</h3><ol id="todayLog" class="log"></ol>
+  <h3>Where your focus went (30 days)</h3><div id="byTask" class="bytask"></div><p id="bestHour" class="note"></p>
+  <h3>Last 12 weeks</h3><div id="heat" class="heat" aria-label="Focus minutes per day for the last 12 weeks"></div>
+  <div class="row"><button type="button" id="csvBtn">Download sessions (CSV)</button><button type="button" id="backup">Back up all data</button><label class="field"><span>Restore backup <input type="file" id="restore" accept=".json,application/json"></span></label></div></section>
 <section class="card"><h2>Settings</h2>
+  <div class="row"><label class="field">Preset<select id="preset"><option value="">Choose…</option><option value="classic">Classic 25 / 5</option><option value="quick">Quick 15 / 3</option><option value="study">Study 45 / 15</option><option value="deep">Deep work 50 / 10</option><option value="rhythm">52 / 17 rhythm</option></select></label><label class="field">Daily goal (sessions)<input id="cGoal" type="number" min="1" max="20" value="8"></label><label class="field">Background sound<select id="noise"><option value="">None</option><option value="white">White noise</option><option value="brown">Brown noise</option><option value="rain">Soft rain</option></select></label><label class="field">Volume<input id="vol" type="range" min="0" max="100" value="30"></label></div>
   <div class="row"><label class="field">Focus (min)<input id="cFocus" type="number" min="1" max="120" value="25"></label><label class="field">Short break<input id="cShort" type="number" min="1" max="60" value="5"></label><label class="field">Long break<input id="cLong" type="number" min="1" max="60" value="15"></label><label class="field">Long break every<input id="cEvery" type="number" min="2" max="10" value="4"></label></div>
-  <div class="row"><label class="field"><span><input id="sound" type="checkbox" checked> Chime at the end</span></label><label class="field"><span><input id="auto" type="checkbox"> Start the next timer automatically</span></label><button type="button" id="notify">Turn on notifications</button></div>
+  <div class="row"><label class="field"><span><input id="sound" type="checkbox" checked> Chime at the end</span></label><label class="field"><span><input id="auto" type="checkbox"> Start the next timer automatically</span></label><label class="field"><span><input id="tick" type="checkbox"> Soft ticking in the last minute</span></label><label class="field"><span><input id="noiseBreak" type="checkbox"> Keep background sound in breaks</span></label><button type="button" id="notify">Turn on notifications</button></div>
   <p class="note">Tip: install this page as an app from your browser menu ("Add to Home screen" or "Install app") to use it offline.</p>
 </section>
 </main>
