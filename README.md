@@ -29,4 +29,4 @@ Serve the folder (for example `npx serve`) so the service worker can register, o
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
